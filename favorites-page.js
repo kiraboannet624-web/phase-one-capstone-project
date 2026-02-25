@@ -5,18 +5,12 @@ const favoritesGrid = document.getElementById("favorites-grid");
 const emptyState = document.getElementById("empty-favorites");
 const countLabel = document.getElementById("favorites-count");
 
-function renderFavoritesPage() {
+function refreshFavorites() {
   const favorites = getFavorites();
-  countLabel.textContent = `${favorites.length} favorite book(s)`;
-
-  if (favorites.length === 0) {
-    favoritesGrid.innerHTML = "";
-    emptyState.classList.remove("hidden");
-    return;
-  }
-
-  emptyState.classList.add("hidden");
   renderBooks(favoritesGrid, favorites, true);
+
+  emptyState.classList.toggle("hidden", favorites.length !== 0);
+  countLabel.textContent = `${favorites.length} favorite book(s)`;
 }
 
 favoritesGrid.addEventListener("click", (event) => {
@@ -28,7 +22,7 @@ favoritesGrid.addEventListener("click", (event) => {
   if (!key) return;
 
   removeFavorite(key);
-  renderFavoritesPage();
+  refreshFavorites();
 });
 
-renderFavoritesPage();
+refreshFavorites();
